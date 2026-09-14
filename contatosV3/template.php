@@ -10,6 +10,7 @@
 </head>
 <body>
     <h1>Cadastro de Contatos</h1>
+    <?php if(!$exibirFavoritos):?>
     <form >
         <fieldset>
             <legend>Novo Contato</legend>
@@ -52,6 +53,7 @@
             }?>
         </fieldset>
     </form>
+    <?php endif;?>
     <?php if($exibirTabela):?>
     <table>
         <tr>
