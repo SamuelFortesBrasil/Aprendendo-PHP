@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=XAMPP Manager
+Comment=Abre a interface gráfica do XAMPP
+Exec=/home/USER/iniciar-xampp.sh
+Icon=/opt/lampp/htdocs/favicon.ico
+Terminal=false
+Categories=Development;Web;

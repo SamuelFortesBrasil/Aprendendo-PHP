@@ -1,0 +1,7 @@
+1. Copie "iniciar-xampp.sh" para a sua pasta pessoal (/home/SEU_USUARIO/).
+2. Copie "xampp.desktop" para a sua Área de Trabalho.
+3. Abra "xampp.desktop" com um editor de texto (botão direito > Abrir com Editor de Texto) e, na linha Exec=, troque USER pelo seu nome de usuário do Linux.
+4. No terminal, libere as permissões (só precisa fazer uma vez):
+   chmod +x ~/iniciar-xampp.sh ~/"Área de Trabalho"/xampp.desktop
+   sudo chmod 755 /opt/lampp/manager-linux-x64.run
+5. Dê um duplo clique no ícone da Área de Trabalho (se pedir, clique com o botão direito > Permitir execução).
