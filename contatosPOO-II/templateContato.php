@@ -9,7 +9,7 @@
 <body>
     <h1>Contato Selecionado</h1>
     <div id="divPrincipal">
-        <h1><?=$contato -> getNome()?></h1>
+        <h1><?=htmlentities($contato -> getNome())?></h1>
         <?php if($buscarFoto == NULL):?>
             <img class = "foto-perfil" src="fotos/foto-padrao.png" alt="foto de perfil">
         <?php else:?>
@@ -17,8 +17,8 @@
             <img class="foto-perfil" src="fotos/<?=$buscarFoto ->getArquivo()?>" alt="foto de perfil"> 
             <a href="removerFoto.php?id=<?=$buscarFoto -> getIdContato()?>">Remover Foto</a>
         <?php endif;?>
-        <p><strong>Telefone:</strong> <?=$contato -> getTelefone()?></p>
-        <p><strong>Email:</strong> <?=$contato -> getEmail()?></p>
+        <p><strong>Telefone:</strong> <?=htmlentities($contato -> getTelefone())?></p>
+        <p><strong>Email:</strong> <?=htmlentities($contato -> getEmail())?></p>
         <p><strong>Favorito:</strong> <?=$contato -> getFavorito()?'sim':'não'?></p>
         <a href="contatos.php">voltar</a>
         <?php if($erro):?>
