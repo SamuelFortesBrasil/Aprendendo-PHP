@@ -1,0 +1,130 @@
+<?php 
+    class RepositorioTarefas{
+
+        private $conexao;
+
+        public function __construct(mysqli $conexao){
+            $this->conexao = $conexao;
+        }
+
+        public function salvar(Tarefa $tarefa){
+            $nome = $tarefa->getNome();
+            $descricao = $tarefa->getDescricao();
+            $prioridade = $tarefa->getPrioridade();
+            $prazo = $tarefa->getPrazo();
+            $concluida = ($tarefa->getConcluida()) ? 1 : 0;
+
+            if($prazo == ''){
+                $prazo = 'NULL';
+            }else{
+                $prazo = "'{$prazo}'";
+            }
+
+            $sqlGravar = "INSERT INTO tarefas(nome,descricao,prioridade,prazo,concluida) VALUES
+            (
+                '{$nome}',
+                '{$descricao}',
+                '{$prioridade}',
+                 {$prazo},
+                '{$concluida}'
+            )";
+
+            $this->conexao->query($sqlGravar);
+        }
+
+        public function atualizar(Tarefa $tarefa){
+            $id = $tarefa->getId();
+            $nome = $tarefa->getNome();
+            $descricao = $tarefa->getDescricao();
+            $prioridade = $tarefa->getPrioridade();
+            $prazo = $tarefa->getPrazo();
+            $concluida = ($tarefa->getConcluida()) ? 1 : 0;
+
+            if($prazo == ''){
+                $prazo = 'NULL';
+            }else{
+                $prazo = "'{$prazo}'";
+            }
+
+            $sqlEditar = "UPDATE tarefas SET
+                            nome = '{$nome}',
+                            descricao = '{$descricao}',
+                            prioridade = '{$prioridade}',
+                            prazo = {$prazo},
+                            concluida = '{$concluida}'
+                            WHERE id = {$id}
+            ";
+
+            $this->conexao->query($sqlEditar);
+        }
+
+        public function buscar(int $tarefaId = 0){
+                if($tarefaId > 0){
+                    return $this->buscarTarefa($tarefaId);
+                }else{
+                    return $this->buscarTarefas();
+                }
+        }
+
+        private function buscarTarefas(){
+            $sqlBusca = "SELECT * FROM tarefas";
+            $resultado = $this->conexao->query($sqlBusca);
+
+            $tarefas = [];
+
+            while($tarefa = $resultado->fetch_object('Tarefa')){
+                $tarefa->setAnexos($this->buscarAnexos($tarefa->getId()));
+                $tarefas[] = $tarefa;
+            }
+
+            return $tarefas;
+        }
+
+        private function buscarTarefa(int $tarefaId) : Tarefa{
+            $sqlBusca = "SELECT * FROM tarefas WHERE id = {$tarefaId}";
+            $resultado = $this->conexao->query($sqlBusca);
+
+            $tarefa = $resultado->fetch_object('Tarefa');
+            $tarefa->setAnexos($this->buscarAnexos($tarefa->getId()));
+
+            return $tarefa;
+        }
+
+        public function remover(int $tarefaId){
+            $sqlRemover = "DELETE FROM tarefas WHERE id = {$tarefaId}";
+            $this->conexao->query($sqlRemover);
+        }
+
+        public function buscarAnexos(int $tarefaId) : array{
+            $sqlBusca = "SELECT * FROM anexos WHERE idTarefa = {$tarefaId}";
+            $resultado = $this->conexao->query($sqlBusca);
+
+            $anexos = array();
+            while($anexo = $resultado->fetch_object('Anexo')){
+                $anexos[] = $anexo;
+            }
+            return $anexos;
+        }
+
+        public function buscarAnexo(int $anexoId) : Anexo{
+            $sqlBusca = "SELECT * FROM anexos WHERE id = {$anexoId}";
+            $resultado = $this->conexao->query($sqlBusca);
+            return $resultado->fetch_object('Anexo');
+        }
+
+        public function salvarAnexo(Anexo $anexo){
+            $sqlGravar = "INSERT INTO anexos (idTarefa,nome,arquivo) VALUES(
+                    {$anexo->getIdTarefa()},
+                    '{$anexo->getNome()}',
+                    '{$anexo->getArquivo()}'
+            )";
+            $this->conexao->query($sqlGravar);
+        }
+
+        public function removerAnexo(int $id){
+            $sqlRemover = "DELETE FROM anexos WHERE id = {$id}";
+            $this->conexao->query($sqlRemover);
+        }
+    }
+
+?>
