@@ -8,8 +8,8 @@
         }
 
         public function salvar(Tarefa $tarefa){
-            $nome = $tarefa->getNome();
-            $descricao = $tarefa->getDescricao();
+            $nome = strip_tags($this->conexao->escape_string($tarefa->getNome()));
+            $descricao = strip_tags($this->conexao->escape_string($tarefa->getDescricao()));
             $prioridade = $tarefa->getPrioridade();
             $prazo = $tarefa->getPrazo();
             $concluida = ($tarefa->getConcluida()) ? 1 : 0;
@@ -34,8 +34,8 @@
 
         public function atualizar(Tarefa $tarefa){
             $id = $tarefa->getId();
-            $nome = $tarefa->getNome();
-            $descricao = $tarefa->getDescricao();
+            $nome = strip_tags($this->conexao->escape_string($tarefa->getNome()));
+            $descricao = strip_tags($this->conexao->escape_string($tarefa->getDescricao()));
             $prioridade = $tarefa->getPrioridade();
             $prazo = $tarefa->getPrazo();
             $concluida = ($tarefa->getConcluida()) ? 1 : 0;
@@ -113,10 +113,12 @@
         }
 
         public function salvarAnexo(Anexo $anexo){
+            $nome = strip_tags($this->conexao->escape_string($anexo->getNome())); 
+            $arquivo = strip_tags($this->conexao->escape_string(($anexo->getArquivo())));
             $sqlGravar = "INSERT INTO anexos (idTarefa,nome,arquivo) VALUES(
                     {$anexo->getIdTarefa()},
-                    '{$anexo->getNome()}',
-                    '{$anexo->getArquivo()}'
+                    '{$nome}',
+                    '{$arquivo}'
             )";
             $this->conexao->query($sqlGravar);
         }
