@@ -45,9 +45,9 @@
         //atualizar contato
         public function atualizarContato(Contato $contato){
             $id = $contato -> getId();
-            $nome = $contato -> getNome();
-            $telefone = $contato -> getTelefone();
-            $email = $contato -> getEmail();
+            $nome = strip_tags($this->conexao->escape_string($contato->getNome()));
+            $telefone = strip_tags($this->conexao->escape_string($contato->getTelefone()));
+            $email =strip_tags($this->conexao->escape_string($contato->getEmail()));
             $nascimento = $contato -> getNascimento();
             $favorito = $contato -> getFavorito();
 
@@ -76,9 +76,9 @@
         //adicionar contato
         public function adicionarContato(Contato $contato){
             $id = $contato -> getId();
-            $nome = $contato -> getNome();
-            $telefone = $contato -> getTelefone();
-            $email = $contato -> getEmail();
+            $nome = strip_tags($this->conexao->escape_string($contato->getNome()));
+            $telefone = strip_tags($this->conexao->escape_string($contato->getTelefone()));
+            $email = strip_tags($this->conexao->escape_string($contato->getEmail()));
             $nascimento = $contato -> getNascimento();
             $favorito = $contato -> getFavorito();
 

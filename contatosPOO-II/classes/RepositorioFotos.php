@@ -25,8 +25,8 @@ class RepositorioFotos{
     //gravar foto
     public function gravarFoto($foto){
         $idContato = $foto -> getIdContato();
-        $nomeFoto = $foto -> getNomeFoto();
-        $arquivo = $foto -> getArquivo();
+        $nomeFoto = strip_tags($this->conexao->escape_string($foto->getNomeFoto()));
+        $arquivo = strip_tags($this->conexao->escape_string($foto->getArquivo()));
         $sql = "INSERT INTO fotos(idContato,nomeFoto,arquivo)VALUES (
             '{$idContato}',
             '{$nomeFoto}',
