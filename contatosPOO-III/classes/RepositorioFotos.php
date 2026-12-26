@@ -1,24 +1,25 @@
 <?php 
 class RepositorioFotos{
-    private $conexao;
-    public function __construct(mysqli $conexao){
-        $this -> conexao = $conexao;
+    private $pdo;
+    public function __construct(PDO $pdo){
+        $this -> pdo = $pdo;
     }
 
-    //buscar foto
+    //buscar foto - PDO
     public function buscarFoto($idContato){
-        $sql = "SELECT * FROM fotos WHERE idContato={$idContato}";
-        $resultado = $this -> conexao -> query($sql);
-       // var_dump($resultado);
-        $foto = $resultado -> fetch_object('Foto');
+        $sql = "SELECT * FROM fotos WHERE idContato=:idContato";
+        $query = $this->pdo->prepare($sql);
+        $query->execute(['idContado'=>$idContato]);
+        $foto = $query -> fetchObject('Foto');
       //  var_dump($foto);
         return $foto;
     }
-    //buscar arquivo
+    //buscar arquivo - PDO
     public function buscarArquivo($idContato){
-        $sql = "SELECT arquivo FROM fotos WHERE idContato={$idContato}";
-        $resultado = $this -> conexao -> query($sql);
-        $arquivo = $resultado -> fetch_object('Foto');
+        $sql = "SELECT arquivo FROM fotos WHERE idContato=:idContato";
+        $query = $this->pdo->prepare($sql);
+        $query->execute(['idContato'=> $idContato]);
+        $arquivo = $query-> fetchObject('Foto');
         return $arquivo;
     }
 
@@ -27,17 +28,20 @@ class RepositorioFotos{
         $idContato = $foto -> getIdContato();
         $nomeFoto = strip_tags($this->conexao->escape_string($foto->getNomeFoto()));
         $arquivo = strip_tags($this->conexao->escape_string($foto->getArquivo()));
-        $sql = "INSERT INTO fotos(idContato,nomeFoto,arquivo)VALUES (
-            '{$idContato}',
-            '{$nomeFoto}',
-            '{$arquivo}'
-        )";
-        $this -> conexao -> query($sql);
+        $sql = "INSERT INTO fotos(idContato,nomeFoto,arquivo)VALUES (:idContato,:nomeFoto,:arquivo)";
+
+        $query = $this -> pdo -> prepare($sql);
+        $query->execute([
+            'idContato' => $foto->getIdContato(),
+            'nomeFoto' => strip_tags($foto->getNomeFoto()),
+            'arquivo' => strip_tags($foto -> getArquivo())
+        ]);
     }
     //remover foto
     public function removerFoto($id){
-        $sql = "DELETE FROM fotos  WHERE idContato={$id}";
-        return $this -> conexao -> query($sql);
+        $sql = "DELETE FROM fotos  WHERE idContato=:id";
+        $query = $this->pdo->prepare($sql);
+        $query->execute(['id'=>$id]);
     }
 }
 

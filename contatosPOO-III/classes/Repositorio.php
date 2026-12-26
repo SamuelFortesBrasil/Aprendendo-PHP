@@ -1,6 +1,6 @@
 <?php 
     class Repositorio{
-        private $conexao;
+        private $pdo;
 
         public function __construct(PDO $pdo){
             $this -> pdo = $pdo;
@@ -19,7 +19,7 @@
             $buscar = "SELECT * FROM contatos";
             $resultado = $this -> pdo -> query(
                 $buscar,
-                PDO::FETCH_ASSOC,
+                PDO::FETCH_CLASS,
                 'Contato'
                 );
 
