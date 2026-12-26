@@ -6,7 +6,7 @@
     require __DIR__ . "/classes/Repositorio.php";
     require __DIR__ . "/classes/Foto.php";
 
-    $repositorio = new Repositorio($conexao);
+    $repositorio = new Repositorio($pdo);
 
     $controleEmail = false;
     $exibirTabela = true;

@@ -9,7 +9,7 @@ class RepositorioFotos{
     public function buscarFoto($idContato){
         $sql = "SELECT * FROM fotos WHERE idContato=:idContato";
         $query = $this->pdo->prepare($sql);
-        $query->execute(['idContado'=>$idContato]);
+        $query->execute(['idContato'=>$idContato]);
         $foto = $query -> fetchObject('Foto');
       //  var_dump($foto);
         return $foto;
@@ -20,6 +20,9 @@ class RepositorioFotos{
         $query = $this->pdo->prepare($sql);
         $query->execute(['idContato'=> $idContato]);
         $arquivo = $query-> fetchObject('Foto');
+        if(!is_object($arquivo)){
+            throw new Exception("O arquivo de foto não existe!");
+        }
         return $arquivo;
     }
 

@@ -6,7 +6,7 @@
             $this -> pdo = $pdo;
         }
 
-        public function buscar(int $idContato = 0) : Tarefa | array{
+        public function buscar(int $idContato = 0) : Contato | array{
             if($idContato > 0){
                 return $this -> buscarContato($idContato);   
             }else{
@@ -33,12 +33,15 @@
 
         }
 
-        //buscar contato
+        //buscar contato - PDO e erro tratado
         public function buscarContato($id) : ?Contato{
             $buscar = "SELECT * FROM contatos WHERE id= :id";
             $query = $this -> pdo ->prepare($buscar);
             $query -> execute(['id' => $id]);
             $contato = $query->fetchObject('Contato');
+            if(!is_object($contato)){
+                throw new Exception("O contato com o id {$id} não existe!");
+            }
             return $contato;
         }   
 
@@ -46,7 +49,7 @@
         public function removerContato(int $id){
             $remover = "DELETE FROM contatos WHERE id=:id";
             $query = $this->pdo->prepare($remover);
-            $query->execute('id',$id);
+            $query->execute(['id' => $id]);
         }
         //atualizar contato
         public function atualizarContato(Contato $contato){
@@ -99,7 +102,7 @@
                 'telefone' => strip_tags($contato -> getTelefone()),
                 'email' => strip_tags($contato->getEmail()),
                 'nascimento' => $contato -> getNascimento(),
-                'favorito' => $contato -> getFavorito ? 1 : 0
+                'favorito' => $contato -> getFavorito() ? 1 : 0
             ]);
         }
     }

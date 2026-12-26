@@ -5,7 +5,7 @@
     $exibirTabela = false;
     $controleEmail = false;
     $exibirFavoritos = true;
-    $listaFavoritos = buscarFavoritos($conexao);
+    $listaFavoritos = buscarFavoritos($pdo);
 
     $contato = [
         'id'         => 0,

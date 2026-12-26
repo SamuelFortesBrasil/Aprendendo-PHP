@@ -6,7 +6,7 @@
     require 'ajudantes.php';
     require 'banco.php';
 
-    $repositorio = new Repositorio($conexao);
+    $repositorio = new Repositorio($pdo);
     $contato = new Contato;
     
     $exibirTabela = false;
