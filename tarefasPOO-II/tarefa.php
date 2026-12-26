@@ -7,8 +7,14 @@
     require __DIR__ . "/classes/RepositorioTarefas.php";
 
     $repositorioTarefas = new  RepositorioTarefas($pdo);
-    $tarefa = $repositorioTarefas->buscar($_GET['id']);
-
+    try{
+        $tarefa = $repositorioTarefas->buscar($_GET['id']);
+    }catch(Exception $e){
+        http_response_code(404);
+        echo "Erro ao buscar a tarefa</br>{$e->getMessage()}";
+        die();
+    }
+  
     $temErros = false;
     $errosValidacao = [];
 

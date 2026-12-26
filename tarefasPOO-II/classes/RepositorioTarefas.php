@@ -88,9 +88,12 @@
             $sqlBusca = "SELECT * FROM tarefas WHERE id = :tarefaId";
             $query = $this->pdo->prepare($sqlBusca);
             $query->execute([
-                'id' => $tarefaId,
+                'tarefaId' => $tarefaId,
             ]);
             $tarefa = $query->fetchObject('Tarefa');
+            if(!is_object($tarefa)){
+                throw new Exception("A tarefa com o id {$tarefaId} não existe");
+            }
             $tarefa->setAnexos($this->buscarAnexos($tarefa->getId()));
 
             return $tarefa;
@@ -119,7 +122,11 @@
             $sqlBusca = "SELECT * FROM anexos WHERE id = :anexoId";
             $query = $this->pdo->prepare($sqlBusca);
             $query->execute(['anexoId' => $anexoId]);
-            return $query->fetchObject('Anexo');
+            $anexo = $query->fetchObject('Anexo');
+            if(!is_object($anexo)){
+                throw new Exception("O anexo com o id {$anexoId} não existe");
+            }
+            return $anexo;
         }
 
         public function salvarAnexo(Anexo $anexo){
