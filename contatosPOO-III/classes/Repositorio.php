@@ -2,11 +2,11 @@
     class Repositorio{
         private $conexao;
 
-        public function __construct(mysqli $conexao){
-            $this -> conexao = $conexao;
+        public function __construct(PDO $pdo){
+            $this -> pdo = $pdo;
         }
 
-        public function buscar(int $idContato = 0){
+        public function buscar(int $idContato = 0) : Tarefa | array{
             if($idContato > 0){
                 return $this -> buscarContato($idContato);   
             }else{
@@ -17,11 +17,15 @@
         //buscar todos os contatos
         public function buscarContatos() : array{
             $buscar = "SELECT * FROM contatos";
-            $resultado = $this -> conexao -> query($buscar);
+            $resultado = $this -> pdo -> query(
+                $buscar,
+                PDO::FETCH_ASSOC,
+                'Contato'
+                );
 
             $contatos = [];
-
-            while($contato = $resultado -> fetch_object('Contato')){
+            
+            foreach($resultado as $contato){
                 $contatos[] = $contato;
             }
 
@@ -31,25 +35,22 @@
 
         //buscar contato
         public function buscarContato($id) : ?Contato{
-            $buscar = "SELECT * FROM contatos WHERE id={$id}";
-            $resultado = $this -> conexao->query($buscar);
-            $contato = $resultado->fetch_object('Contato');
+            $buscar = "SELECT * FROM contatos WHERE id= :id";
+            $query = $this -> pdo ->prepare($buscar);
+            $query -> execute(['id' => $id]);
+            $contato = $query->fetchObject('Contato');
             return $contato;
         }   
 
         //remover contato
         public function removerContato(int $id){
-            $remover = "DELETE FROM contatos WHERE id={$id}";
-            $this ->conexao->query($remover);
+            $remover = "DELETE FROM contatos WHERE id=:id";
+            $query = $this->pdo->prepare($remover);
+            $query->execute('id',$id);
         }
         //atualizar contato
         public function atualizarContato(Contato $contato){
-            $id = $contato -> getId();
-            $nome = strip_tags($this->conexao->escape_string($contato->getNome()));
-            $telefone = strip_tags($this->conexao->escape_string($contato->getTelefone()));
-            $email =strip_tags($this->conexao->escape_string($contato->getEmail()));
             $nascimento = $contato -> getNascimento();
-            $favorito = $contato -> getFavorito();
 
             if(is_object($nascimento)){
                 $nascimento = "'{$nascimento->format('Y-m-d')}'";
@@ -60,28 +61,28 @@
             }
 
             $editar = "UPDATE contatos SET 
-                    nome = '{$nome}',
-                    telefone = '{$telefone}',
-                    email = '{$email}',
-                    nascimento = {$nascimento},
-                    favorito = '{$favorito}'
-            WHERE id={$id}";
+                    nome = :nome,
+                    telefone = :telefone,
+                    email = :email,
+                    nascimento = :nascimento,
+                    favorito = :favorito
+            WHERE id=:id";
 
-            $this->conexao->query($editar);
+            $query = $this->pdo->prepare($editar);
+            $query -> execute([
+                'nome' => strip_tags($contato -> getNome()),
+                'telefone' => strip_tags($contato -> getTelefone()),
+                'email' => strip_tags($contato -> getEmail()),
+                'nascimento' => $contato -> getNascimento(),
+                'favorito' => ($contato -> getFavorito()) ? 1 : 0,
+                'id' => $contato -> getId(),
+            ]);
         
         }
 
-
-
         //adicionar contato
         public function adicionarContato(Contato $contato){
-            $id = $contato -> getId();
-            $nome = strip_tags($this->conexao->escape_string($contato->getNome()));
-            $telefone = strip_tags($this->conexao->escape_string($contato->getTelefone()));
-            $email = strip_tags($this->conexao->escape_string($contato->getEmail()));
             $nascimento = $contato -> getNascimento();
-            $favorito = $contato -> getFavorito();
-
             if(is_object($nascimento)){
                 $nascimento = "'{$nascimento->format('Y-m-d')}'";
             }elseif($nascimento == ''){
@@ -90,15 +91,16 @@
                 $nascimento = "'{$nascimento}'";
             }
 
-            $adicionar = "INSERT INTO contatos (nome,telefone,email,nascimento,favorito) VALUES (
-                '{$nome}',
-                '{$telefone}',
-                '{$email}',
-                {$nascimento},
-                '{$favorito}'
-            )";
-
-            $this->conexao->query($adicionar);
+            $adicionar = "INSERT INTO contatos (nome,telefone,email,nascimento,favorito) VALUES (:nome,:telefone,:email,:nascimento,:favorito)";
+            
+            $query = $this -> pdo ->prepare($adicionar);
+            $query->execute([
+                'nome' => strip_tags($contato->getNome()),
+                'telefone' => strip_tags($contato -> getTelefone()),
+                'email' => strip_tags($contato->getEmail()),
+                'nascimento' => $contato -> getNascimento(),
+                'favorito' => $contato -> getFavorito ? 1 : 0
+            ]);
         }
     }
 
