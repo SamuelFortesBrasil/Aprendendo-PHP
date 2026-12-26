@@ -4,7 +4,7 @@
     require __DIR__ . "/classes/Anexo.php";
     require __DIR__ . "/classes/RepositorioTarefas.php";
 
-    $repositorioTarefas = new RepositorioTarefas($conexao);
+    $repositorioTarefas = new RepositorioTarefas($pdo);
     $anexo = $repositorioTarefas -> buscarAnexo($_GET['id']);
     $repositorioTarefas -> removerAnexo($anexo -> getId());
 

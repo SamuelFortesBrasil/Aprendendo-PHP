@@ -7,7 +7,7 @@
     require __DIR__ . "/classes/Anexo.php";
     require __DIR__ . "/classes/RepositorioTarefas.php";
 
-    $repositorioTarefas = new RepositorioTarefas($conexao);
+    $repositorioTarefas = new RepositorioTarefas($pdo);
     $tarefa = $repositorioTarefas->buscar($_GET['id']);
 
     $exibirTabela = false;
