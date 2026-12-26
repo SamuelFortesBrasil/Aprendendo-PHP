@@ -34,14 +34,14 @@
                 $anexo->setNome($dadoAnexo['name']);
                 $anexo->setArquivo($dadoAnexo['name']);
                 $nome = $_FILES['anexo']['name'];
-            }else{
-                $temErros = true;
-                $errosValidacao['anexo'] = 'Envie anexos nos formatos PDF ou ZIP';
-            }
-            if(!$temErros){
+                if(!$temErros){
                 $repositorioTarefas->salvarAnexo($anexo);//O array anexo vem para cá como parâmetro
                 header("Location: tarefa.php?id={$tarefaID}");
                 die();
+            }
+            }else{
+                $temErros = true;
+                $errosValidacao['anexo'] = 'Envie anexos nos formatos PDF ou ZIP';
             }
         }
     }
