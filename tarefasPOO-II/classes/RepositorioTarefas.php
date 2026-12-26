@@ -1,7 +1,7 @@
 <?php 
     class RepositorioTarefas{
 
-        private $conexao;
+        private $pdo;
 
         public function __construct(PDO $pdo){
             $this->pdo = $pdo;
@@ -68,7 +68,7 @@
 
         private function buscarTarefas(){
             $sqlBusca = "SELECT * FROM tarefas";
-            $resultado = $this->conexao->query(
+            $resultado = $this->pdo->query(
                 $sqlBusca,
                 PDO::FETCH_CLASS,
                 'Tarefa'
@@ -99,11 +99,13 @@
         }
 
         public function buscarAnexos(int $tarefaId) : array{
-            $sqlBusca = "SELECT * FROM anexos WHERE idTarefa = {$tarefaId}";
-            $resultado = $this->conexao->query($sqlBusca);
-
-            $anexos = array();
-            while($anexo = $resultado->fetch_object('Anexo')){
+            $sqlBusca = "SELECT * FROM anexos WHERE idTarefa = :tarefaId";
+            $query = $this->pdo->prepare($sqlBusca);
+            $query -> execute([
+                "tarefaId" => $tarefaId,
+            ]);
+            $anexos = [];
+            while($anexo = $query->fetch_object('Anexo')){
                 $anexos[] = $anexo;
             }
             return $anexos;
