@@ -3,8 +3,8 @@
 
         private $conexao;
 
-        public function __construct(mysqli $conexao){
-            $this->conexao = $conexao;
+        public function __construct(PDO $pdo){
+            $this->pdo = $pdo;
         }
 
         public function salvar(Tarefa $tarefa){
@@ -68,13 +68,16 @@
 
         private function buscarTarefas(){
             $sqlBusca = "SELECT * FROM tarefas";
-            $resultado = $this->conexao->query($sqlBusca);
+            $resultado = $this->conexao->query(
+                $sqlBusca,
+                PDO::FETCH_CLASS,
+                'Tarefa'
+            );
 
             $tarefas = [];
 
-            while($tarefa = $resultado->fetch_object('Tarefa')){
-                $tarefa->setAnexos($this->buscarAnexos($tarefa->getId()));
-                $tarefas[] = $tarefa;
+            foreach($resultado as $tarefa){
+                $tarefa -> setAnexos($this->buscarAnexos($tarefa->getId()));
             }
 
             return $tarefas;
