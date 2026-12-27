@@ -11,6 +11,6 @@
     //Lembrando, temos a função buscarAnexos, no plural, precisamos da do singular buscarAnexo
         
     unlink(__DIR__ . '/../anexos/' . $anexo -> getArquivo());
-    header('Location: index.php?rotas=tarefa&id=' . $anexo -> getidTarefa());
+    header('Location: index.php?rota=tarefa&id=' . $anexo -> getidTarefa());
 
 ?>

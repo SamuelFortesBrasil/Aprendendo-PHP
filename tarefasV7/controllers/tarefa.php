@@ -28,7 +28,7 @@
                 $nome = $_FILES['anexo']['name'];
                 if(!$temErros){
                 $repositorioTarefas->salvarAnexo($anexo);//O array anexo vem para cá como parâmetro
-                header("Location: tarefa.php?id={$tarefaID}");
+                header("Location: index.php?rota=tarefa&id={$tarefaID}");
                 die();
             }
             }else{
