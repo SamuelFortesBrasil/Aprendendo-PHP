@@ -1,13 +1,6 @@
 <?php
     session_start();
-    require "config.php";
-    require 'banco.php';
-    require 'ajudantes.php';
-    require __DIR__ . "/classes/Tarefa.php";
-    require __DIR__ . "/classes/Anexo.php";
-    require __DIR__ . "/classes/RepositorioTarefas.php";
-
-    $repositorioTarefas = new RepositorioTarefas($pdo);
+ 
     try{
         $tarefa = $repositorioTarefas->buscar($_GET['id']);
     }catch(Exception $e){
@@ -53,11 +46,11 @@
             $repositorioTarefas -> atualizar($tarefa);
         }  
 
-        header('Location: tarefas.php');
+        header('Location: index.php?rota=tarefas');
         die();
     }
 
    // $tarefa -> buscarTarefa($_GET['id']);
 
-    require 'template.php';
+    require __DIR__ . '/../views/template.php';
 ?>

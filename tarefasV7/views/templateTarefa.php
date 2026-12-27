@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="templateTarefa.css">
+    <link rel="stylesheet" href="assets/templateTarefa.css">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <title>Gerenciador de Tarefas</title>
 </head>
@@ -11,7 +11,7 @@
     <div id ="blocoPrincipal">
         <h1>Tarefa: <?=$tarefa->getNome()?></h1>
         <p>
-           <a  href="tarefas.php" id='voltar'>
+           <a  href="index.php?rotas=tarefas" id='voltar'>
                 Voltar para a lista
            </a>
         </p>
@@ -48,7 +48,7 @@
                     <td><?=htmlentities($anexo->getNome())?></td>
                     <td>
                         <a href="anexos/<?=$anexo->getArquivo()?>"><i class="bi bi-download botao"></i></a>
-                        <a href="removerAnexo.php?id=<?=$anexo->getId()?>"><i class="bi bi-x-circle-fill botao"></i></a>
+                        <a href="index.php?rota=removerAnexo&id=<?=$anexo->getId()?>"><i class="bi bi-x-circle-fill botao"></i></a>
                     </td>
                 </tr>
             <?php endforeach;?>

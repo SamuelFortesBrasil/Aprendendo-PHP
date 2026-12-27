@@ -1,10 +1,4 @@
 <?php
-    require "config.php";
-    include "banco.php";
-    require __DIR__ . "/classes/Anexo.php";
-    require __DIR__ . "/classes/RepositorioTarefas.php";
-
-    $repositorioTarefas = new RepositorioTarefas($pdo);
     try{
         $anexo = $repositorioTarefas -> buscarAnexo($_GET['id']);
     }catch(Exception $e){
@@ -16,7 +10,7 @@
 
     //Lembrando, temos a função buscarAnexos, no plural, precisamos da do singular buscarAnexo
         
-    unlink('anexos/' . $anexo -> getArquivo());
-    header('Location: tarefa.php?id=' . $anexo -> getidTarefa());
+    unlink(__DIR__ . '/../anexos/' . $anexo -> getArquivo());
+    header('Location: index.php?rotas=tarefa&id=' . $anexo -> getidTarefa());
 
 ?>

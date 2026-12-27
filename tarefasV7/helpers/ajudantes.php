@@ -40,7 +40,7 @@
         }
         move_uploaded_file(
             $anexo['tmp_name'],
-            "anexos/{$anexo['name']}"
+            __DIR__. "/../anexos/{$anexo['name']}"
         );
         return true;
     }

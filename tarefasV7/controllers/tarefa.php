@@ -1,12 +1,4 @@
 <?php 
-    require "config.php";
-    include 'banco.php';
-    include 'ajudantes.php';
-    require __DIR__ . "/classes/Tarefa.php";
-    require __DIR__ . "/classes/Anexo.php";
-    require __DIR__ . "/classes/RepositorioTarefas.php";
-
-    $repositorioTarefas = new  RepositorioTarefas($pdo);
     try{
         $tarefa = $repositorioTarefas->buscar($_GET['id']);
     }catch(Exception $e){
@@ -48,5 +40,5 @@
 
     $anexos = $repositorioTarefas->buscarAnexos($_GET['id']);//Aqui busca no SQL se há anexos relacionados a tarefa
 
-    include "templateTarefa.php";
+    include __DIR__ .  "/../views/templateTarefa.php";
 ?>

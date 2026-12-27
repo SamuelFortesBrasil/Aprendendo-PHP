@@ -1,14 +1,5 @@
 <?php
     session_start();
-    require "config.php";
-    require_once "banco.php";
-    require "ajudantes.php";
-    require __DIR__ . "/classes/Tarefa.php";
-    require __DIR__ . "/classes/Anexo.php";
-    require __DIR__ . "/classes/RepositorioTarefas.php";
-    
-    $repositorioTarefas = new RepositorioTarefas($pdo);
-
     $exibirTabela = true;
     $temErros = false;
     $listaErros = [];
@@ -49,12 +40,12 @@
             if(array_key_exists('receber',$_POST) && $_POST['receber'] == '1'){
                 enviarEmail($tarefa);
             } 
-            header('Location: tarefas.php');
+            header('Location: index.php?rota=tarefas');
             die();
          }
      }
 
 
    $tarefas = $repositorioTarefas->buscar();
-   require 'template.php';
+   require __DIR__ .'/../views/template.php';
   ?>
