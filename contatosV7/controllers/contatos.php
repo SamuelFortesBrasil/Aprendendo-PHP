@@ -1,12 +1,5 @@
 <?php
     session_start();
-    require 'banco.php';
-    require 'ajudantes.php';
-    require __DIR__ . "/classes/Contato.php";
-    require __DIR__ . "/classes/Repositorio.php";
-    require __DIR__ . "/classes/Foto.php";
-
-    $repositorio = new Repositorio($pdo);
 
     $controleEmail = false;
     $exibirTabela = true;
@@ -58,5 +51,5 @@
       }
     //Se não houver erros o código abaixo é executado
     $contatos = $repositorio -> buscar();
-    require 'template.php';
+    require '/../views/template.php';
  ?>

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <title>Gerenciador</title>
 </head>
@@ -66,19 +66,19 @@
         </tr>
         <?php foreach ($listaContatos as $contato): ?>
             <tr>
-                <td><a href="contato.php?id=<?=$contato -> getId()?>"><?php echo $contato -> getNome();?></a></td>
+                <td><a href="index.php?rota=contato&id=<?=$contato -> getId()?>"><?php echo $contato -> getNome();?></a></td>
                 <td><?php echo $contato -> getTelefone()?? 'Não Informado';?></td> 
                 <td><?php echo $contato -> getEmail() ?? 'Não Informado';?></td>
                 <td><?php echo dataParaExibir($contato -> getNascimento());?></td>
                 <td><?php echo $contato -> getFavorito() ? 'sim' : 'não';?></td>
                 <td>
-                  <a href="editar.php?id=<?=$contato -> getId() ?>"><i class="bi bi-pencil-fill"></i></a>
-                  <a href="remover.php?id=<?= $contato -> getId() ?>"><i class="bi bi-trash-fill"></i></a>
+                  <a href="index.php?rota=editar&id=<?=$contato -> getId() ?>"><i class="bi bi-pencil-fill"></i></a>
+                  <a href="index.php?rota=remover&id=<?= $contato -> getId() ?>"><i class="bi bi-trash-fill"></i></a>
                 </td>
             </tr>
         <?php endforeach; ?>
     </table>
-    <a href="favoritos.php" id="bt-favoritos" class="bt-auxiliares">Exibir Favoritos</a>
+    <a href="index.php?rota=favoritos" id="bt-favoritos" class="bt-auxiliares">Exibir Favoritos</a>
     <?php endif;?>
     <?php if(!$exibirTabela && $exibirFavoritos):?>
         <table>

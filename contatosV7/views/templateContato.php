@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="templateContato.css">
+    <link rel="stylesheet" href="assets/templateContato.css">
     <title>Contato</title>
 </head>
 <body>
@@ -15,12 +15,12 @@
         <?php else:?>
         <!--$buscarFoto é a chamada do comando SQL que retorna o caminho da foto-->
             <img class="foto-perfil" src="fotos/<?=$buscarFoto ->getArquivo()?>" alt="foto de perfil"> 
-            <a href="removerFoto.php?id=<?=$buscarFoto -> getIdContato()?>">Remover Foto</a>
+            <a href="index.php?rota=removerFoto&id=<?=$buscarFoto -> getIdContato()?>">Remover Foto</a>
         <?php endif;?>
         <p><strong>Telefone:</strong> <?=htmlentities($contato -> getTelefone())?></p>
         <p><strong>Email:</strong> <?=htmlentities($contato -> getEmail())?></p>
         <p><strong>Favorito:</strong> <?=$contato -> getFavorito()?'sim':'não'?></p>
-        <a href="contatos.php">voltar</a>
+        <a href="index.php?rota=contatos">voltar</a>
         <?php if($erro):?>
             <span class = "erroArquivo"><p><?=$listaErros['foto']?></p></span>
         <?php endif;?>

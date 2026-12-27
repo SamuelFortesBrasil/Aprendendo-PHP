@@ -1,12 +1,5 @@
 <?php 
     session_start();
-    require __DIR__ . "/classes/Contato.php";
-    require  __DIR__ . '/classes/Repositorio.php';
-    require __DIR__ . '/classes/Foto.php';
-    require 'ajudantes.php';
-    require 'banco.php';
-
-    $repositorio = new Repositorio($pdo);
     $contato = new Contato;
     
     $exibirTabela = false;
@@ -44,6 +37,6 @@
     }
 
     
-    require 'template.php';
+    require '/../views/template.php';
 
 ?>

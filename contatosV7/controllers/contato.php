@@ -1,13 +1,4 @@
 <?php
-    include "banco.php";
-    include "ajudantes.php";
-    require __DIR__ . "/classes/Repositorio.php";
-    require __DIR__ . "/classes/Contato.php";
-    require __DIR__ . "/classes/Foto.php";
-    require __DIR__ . "/classes/RepositorioFotos.php";
-
-    $repositorio = new Repositorio($pdo);
-    $repositorioFotos = new RepositorioFotos($pdo);
     try{
         $contato = $repositorio -> buscar($_GET['id']);
         $buscarFoto = $repositorioFotos -> buscarFoto($contato -> getId());
@@ -48,5 +39,5 @@
          }
     
 
-    include "templateContato.php";
+    include "/../views/templateContato.php";
 ?>
