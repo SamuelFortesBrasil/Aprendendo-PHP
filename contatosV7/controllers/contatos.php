@@ -11,7 +11,7 @@
     //Tentando Validar os campos de Telefone,Nome e Email
 
     $contato = new Contato();
-      if(temGet()){
+      if(temGet() && array_key_exists('nome',$_GET)){
             if(array_key_exists('nome',$_GET) && $_GET['nome'] != ''){
                $contato -> setNome($_GET['nome']);
             }else{
@@ -45,7 +45,7 @@
 
             if(!$erro){
                $repositorio -> adicionarContato($contato);
-               header('Location: contatos.php');
+               header('Location: index.php?rota=contatos');
                die();      
              }
       }

@@ -11,7 +11,8 @@
 <body>
     <h1>Cadastro de Contatos</h1>
     <?php if(!$exibirFavoritos):?>
-    <form >
+    <form action="index.php" method="get">
+        <input type="hidden" name="rota" value="<?= $exibirTabela ? 'contatos' : 'editar' ?>">
         <fieldset>
             <legend>Novo Contato</legend>
             <input type="hidden" id="id" name="id" value="<?= $contato -> getId() ?>">
@@ -49,7 +50,7 @@
 
             <input type="submit"  id="Cadastrar" value="<?= $exibirTabela ? 'Cadastrar': 'Salvar' ?>">
             <?php if(!$exibirTabela){
-                echo '<a href = "contatos.php" id= "cancelar" class = "bt-auxiliares">Cancelar</a>';
+                echo '<a href = "index.php?rota=contatos" id= "cancelar" class = "bt-auxiliares">Cancelar</a>';
             }?>
         </fieldset>
     </form>
@@ -99,7 +100,7 @@
             </tr>
         <?php endforeach; ?>
         </table>
-        <a href="contatos.php" class="bt-auxiliares">Exibir Todos</a>
+        <a href="index.php?rota=contatos" class="bt-auxiliares">Exibir Todos</a>
     <?php endif;?>
 </body>
 </html>
