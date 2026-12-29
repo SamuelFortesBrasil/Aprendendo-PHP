@@ -6,10 +6,11 @@
         echo ("Arquivo não encontrado! </br> {$e->getMessage()}");
         die();
     }
-         $arquivo = $repositorioFotos -> buscarArquivo($_GET['id']);
+         
+    $arquivo = $repositorioFotos -> buscarArquivo($_GET['id']);
 
-    $repositorioFotos -> removerFoto($_GET['id']);
     unlink(__DIR__ . '/../fotos/'. $arquivo -> getArquivo());
+    $repositorioFotos -> removerFoto($_GET['id']);
     header("Location: index.php?rota=contato&id={$foto->getIdContato()}");
     exit();
 ?>

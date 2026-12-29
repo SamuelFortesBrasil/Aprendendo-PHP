@@ -32,7 +32,7 @@
             $contato -> setFavorito(0);
         }
         $repositorio -> atualizarContato($contato);
-        header('Location: contatos.php');
+        header('Location: index.php');
         die();
     }
 
