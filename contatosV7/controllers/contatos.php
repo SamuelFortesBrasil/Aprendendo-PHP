@@ -51,5 +51,5 @@
       }
     //Se não houver erros o código abaixo é executado
     $contatos = $repositorio -> buscar();
-    require '/../views/template.php';
+    require __DIR__ . '/../views/template.php';
  ?>

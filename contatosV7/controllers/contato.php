@@ -26,7 +26,7 @@
                 $foto -> setArquivo($nome);
                 if(!$erro){
                     $repositorioFotos -> gravarFoto($foto);
-                    header("Location: contato.php?id={$idContato}");
+                    header("Location: index.php?rota=contato&id={$idContato}");
                     die();
                     //Esse bloco todo é o que vai GRAVAR O CAMINHO DO ARQUIVO no banco de dados, executado SE não houver erros
                 }
@@ -39,5 +39,5 @@
          }
     
 
-    include "/../views/templateContato.php";
+    require __DIR__ . "/../views/templateContato.php";
 ?>

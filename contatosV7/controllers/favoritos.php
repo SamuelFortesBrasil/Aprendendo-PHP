@@ -16,5 +16,5 @@
         'favorito'   => 0
     ];
 
-    require '/../views/template.php';
+    require __DIR__ .'/../views/template.php';
 ?>
