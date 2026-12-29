@@ -92,11 +92,11 @@
          </tr>
         <?php foreach ($listaFavoritos as $favorito): ?>
             <tr>
-                <td><?php echo $favorito['nome'];?></td>
-                <td><?php echo $favorito['telefone'] ?? 'Não Informado';?></td>
-                <td><?php echo $favorito['email'] ?? 'Não Informado';?></td>
-                <td><?php echo dataParaExibir($favorito['nascimento']);?></td>
-                <td><?php echo $favorito['favorito'] = 'sim';?></td>
+                <td><?php echo $favorito->getNome();?></td>
+                <td><?php echo $favorito->getTelefone() ?? 'Não Informado';?></td>
+                <td><?php echo $favorito->getEmail() ?? 'Não Informado';?></td>
+                <td><?php echo dataParaExibir($favorito->getNascimento());?></td>
+                <td><?php echo $favorito ->getFavorito() ? 'sim':'não';?></td>
             </tr>
         <?php endforeach; ?>
         </table>

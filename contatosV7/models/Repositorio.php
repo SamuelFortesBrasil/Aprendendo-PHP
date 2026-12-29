@@ -105,6 +105,24 @@
                 'favorito' => $contato -> getFavorito() ? 1 : 0
             ]);
         }
+
+        public function buscarFavoritos():array{
+            $sql = "SELECT * FROM contatos WHERE favorito = 1";
+            $resultado = $this->pdo->query(
+                $sql,
+                PDO::FETCH_CLASS,
+                'Contato'
+            );
+           // echo(var_dump($resultado));
+            $favoritos=[];
+
+            foreach($resultado as $favorito){
+                $favoritos[] = $favorito;
+            }
+
+            return $favoritos;
+        }
+
     }
 
 
