@@ -21,7 +21,7 @@
         </p>
         <p>
             <strong>Descrição: </strong>
-            <?= nl2br($tarefa->getDescricao())?>
+            <?= nl2br(htmlentities($tarefa->getDescricao()))?>
         </p>
         <p>
             <strong>Prazo: </strong>
@@ -45,7 +45,7 @@
             <?php foreach($anexos as $anexo):?>
             <!--A cada iteração um elemento traz o nome do anexo, um link para download, tudo encapsulado por uma célula de uma tabela-->
                 <tr>
-                    <td><?=$anexo->getNome()?></td>
+                    <td><?=htmlentities($anexo->getNome())?></td>
                     <td>
                         <a href="anexos/<?=$anexo->getArquivo()?>"><i class="bi bi-download botao"></i></a>
                         <a href="removerAnexo.php?id=<?=$anexo->getId()?>"><i class="bi bi-x-circle-fill botao"></i></a>
